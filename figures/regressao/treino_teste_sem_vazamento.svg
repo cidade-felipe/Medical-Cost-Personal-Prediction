@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Separação entre treino e teste sem vazamento</title>
+  <desc id="desc">Os dados são separados em treino e teste. O modelo e o pré-processamento são ajustados no treino; o teste só é usado no final para avaliação.</desc>
+  <rect width="1200" height="640" rx="28" fill="#0b1d21"/>
+  <text x="60" y="78" fill="#8cc6d2" font-family="Arial, sans-serif" font-size="34" font-weight="700">Avalie em dados que o modelo ainda não viu</text>
+  <text x="60" y="122" fill="#c1d8dc" font-family="Arial, sans-serif" font-size="20">A separação reduz o risco de medir o desempenho com informação já usada no ajuste.</text>
+  <rect x="65" y="220" width="245" height="180" rx="18" fill="#f4f7f7"/>
+  <text x="188" y="270" text-anchor="middle" fill="#112b31" font-family="Arial, sans-serif" font-size="25" font-weight="700">Dados disponíveis</text>
+  <text x="188" y="315" text-anchor="middle" fill="#21434b" font-family="Arial, sans-serif" font-size="19">Atributos X e alvo y</text>
+  <text x="188" y="352" text-anchor="middle" fill="#21434b" font-family="Arial, sans-serif" font-size="18">separar antes do ajuste</text>
+  <path d="M325 310 H390" fill="none" stroke="#28a5d5" stroke-width="7" stroke-linecap="round"/><path d="M380 294 L404 310 L380 326" fill="#28a5d5"/>
+  <rect x="425" y="185" width="290" height="170" rx="18" fill="#14353b" stroke="#8cc6d2" stroke-width="3"/>
+  <text x="570" y="230" text-anchor="middle" fill="#8cc6d2" font-family="Arial, sans-serif" font-size="26" font-weight="700">Treino</text>
+  <text x="570" y="270" text-anchor="middle" fill="#e4eff0" font-family="Arial, sans-serif" font-size="19">ajustar pré-processamento</text>
+  <text x="570" y="305" text-anchor="middle" fill="#e4eff0" font-family="Arial, sans-serif" font-size="19">e treinar o modelo</text>
+  <path d="M730 265 H800" fill="none" stroke="#28a5d5" stroke-width="7" stroke-linecap="round"/><path d="M790 249 L814 265 L790 281" fill="#28a5d5"/>
+  <rect x="835" y="185" width="295" height="170" rx="18" fill="#f4f7f7"/>
+  <text x="982" y="230" text-anchor="middle" fill="#112b31" font-family="Arial, sans-serif" font-size="26" font-weight="700">Modelo ajustado</text>
+  <text x="982" y="272" text-anchor="middle" fill="#21434b" font-family="Arial, sans-serif" font-size="19">aprendeu apenas</text>
+  <text x="982" y="306" text-anchor="middle" fill="#21434b" font-family="Arial, sans-serif" font-size="19">com os dados de treino</text>
+  <path d="M310 445 H390" fill="none" stroke="#f0a646" stroke-width="7" stroke-linecap="round"/><path d="M380 429 L404 445 L380 461" fill="#f0a646"/>
+  <rect x="425" y="390" width="290" height="150" rx="18" fill="#36291b" stroke="#f0a646" stroke-width="3"/>
+  <text x="570" y="435" text-anchor="middle" fill="#ffc978" font-family="Arial, sans-serif" font-size="26" font-weight="700">Teste</text>
+  <text x="570" y="475" text-anchor="middle" fill="#f8e5c8" font-family="Arial, sans-serif" font-size="19">reservado para avaliação</text>
+  <text x="570" y="508" text-anchor="middle" fill="#f8e5c8" font-family="Arial, sans-serif" font-size="18">não ajustar etapas aqui</text>
+  <path d="M730 465 H800" fill="none" stroke="#f0a646" stroke-width="7" stroke-linecap="round"/><path d="M790 449 L814 465 L790 481" fill="#f0a646"/>
+  <path d="M982 360 V380" fill="none" stroke="#8cc6d2" stroke-width="5"/><path d="M970 374 L982 390 L994 374" fill="#8cc6d2"/>
+  <rect x="835" y="390" width="295" height="150" rx="18" fill="#14353b" stroke="#f0a646" stroke-width="3"/>
+  <text x="982" y="435" text-anchor="middle" fill="#ffc978" font-family="Arial, sans-serif" font-size="25" font-weight="700">Métricas finais</text>
+  <text x="982" y="475" text-anchor="middle" fill="#e4eff0" font-family="Arial, sans-serif" font-size="19">MAE · RMSE · R²</text>
+  <text x="982" y="508" text-anchor="middle" fill="#c1d8dc" font-family="Arial, sans-serif" font-size="18">estimam a generalização</text>
+  <text x="600" y="600" text-anchor="middle" fill="#8cc6d2" font-family="Arial, sans-serif" font-size="19">Imputação, escalonamento e seleção de atributos também devem respeitar essa divisão.</text>
+</svg>

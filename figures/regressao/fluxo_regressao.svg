@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Fluxo de uma tarefa de regressão</title>
+  <desc id="desc">Atributos e valores conhecidos entram no treinamento, que aprende uma função para estimar um valor numérico.</desc>
+  <rect width="1200" height="620" rx="28" fill="#0b1d21"/>
+  <text x="60" y="78" fill="#8cc6d2" font-family="Arial, sans-serif" font-size="34" font-weight="700">Como a regressão transforma dados em uma estimativa</text>
+  <text x="60" y="126" fill="#c1d8dc" font-family="Arial, sans-serif" font-size="21">O modelo aprende uma relação a partir de exemplos com resposta conhecida.</text>
+  <rect x="65" y="205" width="270" height="260" rx="18" fill="#f4f7f7"/>
+  <text x="92" y="250" fill="#112b31" font-family="Arial, sans-serif" font-size="21" font-weight="700">Exemplos conhecidos</text>
+  <text x="92" y="300" fill="#21434b" font-family="Arial, sans-serif" font-size="20">Atributos (X)</text>
+  <text x="92" y="340" fill="#21434b" font-family="Arial, sans-serif" font-size="18">área · quartos · localização</text>
+  <line x1="90" y1="365" x2="305" y2="365" stroke="#b7cbd0" stroke-width="2"/>
+  <text x="92" y="407" fill="#21434b" font-family="Arial, sans-serif" font-size="20">Alvo conhecido (y)</text>
+  <text x="92" y="440" fill="#21434b" font-family="Arial, sans-serif" font-size="18">preço observado</text>
+  <path d="M355 335 H435" fill="none" stroke="#28a5d5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M425 317 L450 335 L425 353" fill="#28a5d5"/>
+  <rect x="470" y="235" width="265" height="200" rx="22" fill="#14353b" stroke="#8cc6d2" stroke-width="3"/>
+  <text x="602" y="292" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="27" font-weight="700">Treinamento</text>
+  <text x="602" y="337" text-anchor="middle" fill="#c1d8dc" font-family="Arial, sans-serif" font-size="20">ajusta uma função</text>
+  <text x="602" y="371" text-anchor="middle" fill="#c1d8dc" font-family="Arial, sans-serif" font-size="20">que relaciona X e y</text>
+  <path d="M755 335 H835" fill="none" stroke="#28a5d5" stroke-width="8" stroke-linecap="round"/>
+  <path d="M825 317 L850 335 L825 353" fill="#28a5d5"/>
+  <rect x="870" y="205" width="270" height="260" rx="18" fill="#f4f7f7"/>
+  <text x="895" y="250" fill="#112b31" font-family="Arial, sans-serif" font-size="25" font-weight="700">Nova observação</text>
+  <text x="895" y="300" fill="#21434b" font-family="Arial, sans-serif" font-size="20">Novos atributos (X)</text>
+  <text x="895" y="340" fill="#21434b" font-family="Arial, sans-serif" font-size="18">área · quartos · localização</text>
+  <line x1="893" y1="365" x2="1116" y2="365" stroke="#b7cbd0" stroke-width="2"/>
+  <text x="895" y="407" fill="#21434b" font-family="Arial, sans-serif" font-size="20">Estimativa (ŷ)</text>
+  <text x="895" y="440" fill="#21434b" font-family="Arial, sans-serif" font-size="18">valor numérico previsto</text>
+  <text x="600" y="540" text-anchor="middle" fill="#8cc6d2" font-family="Arial, sans-serif" font-size="21">A previsão é uma estimativa, não uma garantia do valor real.</text>
+</svg>

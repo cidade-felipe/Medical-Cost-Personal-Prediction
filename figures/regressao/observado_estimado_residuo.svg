@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Valores observados, estimados e resíduos</title>
+  <desc id="desc">Diagrama de dispersão com valores observados no eixo horizontal, estimados no vertical, linha de previsão perfeita e um resíduo vertical.</desc>
+  <rect width="1200" height="700" rx="28" fill="#0b1d21"/>
+  <text x="60" y="78" fill="#8cc6d2" font-family="Arial, sans-serif" font-size="34" font-weight="700">Comparar observado e estimado ajuda a ler os erros</text>
+  <text x="60" y="122" fill="#c1d8dc" font-family="Arial, sans-serif" font-size="20">Cada ponto representa uma observação; a diagonal indica estimativa igual ao valor observado.</text>
+  <line x1="170" y1="555" x2="940" y2="555" stroke="#d8e5e7" stroke-width="3"/>
+  <line x1="170" y1="555" x2="170" y2="190" stroke="#d8e5e7" stroke-width="3"/>
+  <path d="M170 555 L900 205" fill="none" stroke="#8cc6d2" stroke-width="4" stroke-dasharray="12 10"/>
+  <text x="480" y="612" fill="#e4eff0" font-family="Arial, sans-serif" font-size="22">Valor observado</text>
+  <text x="72" y="390" transform="rotate(-90 72 390)" fill="#e4eff0" font-family="Arial, sans-serif" font-size="22">Valor estimado</text>
+  <g fill="#29a5d5" stroke="#d7f1f6" stroke-width="2">
+    <circle cx="265" cy="500" r="9"/><circle cx="340" cy="480" r="9"/><circle cx="405" cy="438" r="9"/>
+    <circle cx="482" cy="430" r="9"/><circle cx="535" cy="385" r="9"/><circle cx="615" cy="370" r="9"/>
+    <circle cx="690" cy="320" r="9"/><circle cx="750" cy="337" r="9"/><circle cx="820" cy="260" r="9"/>
+  </g>
+  <line x1="615" y1="342" x2="615" y2="370" stroke="#ff5d68" stroke-width="5"/>
+  <circle cx="615" cy="342" r="9" fill="#ff5d68" stroke="#fff" stroke-width="2"/>
+  <text x="640" y="355" fill="#ffb6bb" font-family="Arial, sans-serif" font-size="19">resíduo = observado − estimado</text>
+  <rect x="970" y="220" width="180" height="225" rx="16" fill="#14353b" stroke="#28545c" stroke-width="2"/>
+  <text x="995" y="260" fill="#8cc6d2" font-family="Arial, sans-serif" font-size="21" font-weight="700">Leitura rápida</text>
+  <text x="995" y="304" fill="#e4eff0" font-family="Arial, sans-serif" font-size="18">Perto da diagonal:</text>
+  <text x="995" y="332" fill="#c1d8dc" font-family="Arial, sans-serif" font-size="18">erro menor.</text>
+  <text x="995" y="382" fill="#e4eff0" font-family="Arial, sans-serif" font-size="18">Mais distante:</text>
+  <text x="995" y="410" fill="#c1d8dc" font-family="Arial, sans-serif" font-size="18">erro maior.</text>
+  <text x="600" y="665" text-anchor="middle" fill="#8cc6d2" font-family="Arial, sans-serif" font-size="18">Esquema ilustrativo, os pontos não representam resultados do dataset.</text>
+</svg>
