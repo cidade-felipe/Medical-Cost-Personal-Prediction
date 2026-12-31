@@ -1,0 +1,30 @@
+# Manipulação de dados e arquivos Excel
+numpy==2.5.5
+pandas==3.1.2
+openpyxl==3.1.5
+requests==2.34.2
+ipython==9.19.1
+
+# Visualização dos dados
+plotly==7.3.0
+nbformat==5.11.1
+tabulate==0.9.0
+scipy==1.18.1
+
+# Download de datasets do Kaggle
+kagglehub==1.0.4
+
+# Agrupamento de dados categóricos e numéricos
+kmodes==0.12.2
+
+# Naive Bayes, SVM, regressão logística, KNN,
+# árvore de decisão e random forest
+scikit-learn==1.10.0
+
+# Modelos de gradient boosting
+xgboost==3.5.0
+lightgbm==4.7.0
+catboost==1.2.10
+
+# Testes estatísticos
+statsmodels==0.15.0
