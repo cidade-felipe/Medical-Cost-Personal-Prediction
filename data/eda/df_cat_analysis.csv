@@ -1,0 +1,4 @@
+coluna,quantidade_valores_unicos,valores_unicos
+genero,2,"feminino, masculino"
+fumante,2,"sim, nao"
+regiao,4,"sudoeste, sudeste, noroeste, nordeste"

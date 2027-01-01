@@ -1,0 +1,8 @@
+coluna,valores_nao_nulos,tipo
+idade,1338,int64
+genero,1338,str
+imc,1338,float64
+filhos,1338,int64
+fumante,1338,str
+regiao,1338,str
+custo_seguro,1338,float64
