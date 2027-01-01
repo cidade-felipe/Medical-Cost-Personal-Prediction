@@ -1,0 +1,4 @@
+,coeficiente_pearson,p_valor,conclusao_pearson,coeficiente_spearman,p_valor,conclusao_spearman,coeficiente_kendall,p_valor,conclusao_kendall
+idade,0.29900819333064754,4.886693331718663e-29,correlação linear existe,0.534392133771846,1.1306920278034744e-99,correlação monotônica existe,0.47530235429087664,2.5890786414449767e-146,correlação monotônica existe
+imc,0.19834096883362887,2.4590855351168107e-13,correlação linear existe,0.11939590358331147,1.1926059544526855e-05,correlação monotônica existe,0.08252397079981416,6.256900640955888e-06,correlação monotônica existe
+filhos,0.0679982268479048,0.01285212852013663,correlação linear existe,0.13333894319168219,9.846806132997253e-07,correlação monotônica existe,0.10310682138766057,5.029616382784502e-07,correlação monotônica existe
