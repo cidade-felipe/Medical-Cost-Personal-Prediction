@@ -415,3 +415,11 @@ def make_regression_comparative_report_md(
       + "\n".join(tabela)
    )
    return display(Markdown(report))
+
+
+def save_figure(fig, filename: str, width=1200, height=600, html=True, png=True):
+   """Salva uma figura Plotly em arquivo HTML e PNG."""
+   if html:
+      fig.write_html(f"{filename}.html")
+   if png:
+      fig.write_image(f"{filename}.png", width=width, height=height)
