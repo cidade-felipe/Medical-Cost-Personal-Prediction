@@ -1,4 +1,4 @@
-,shapiro,p_valor,conclusao_shapiro,lilliefors,p_valor,conclusao_lilliefors
+,resultado_shapiro,p_valor_shapiro,conclusao_shapiro,resultado_lilliefors,p_valor_lilliefors,conclusao_lilliefors
 idade,0.9447009632996353,5.69204572476779e-22,diferente da normal,0.07894454646849702,8.428935334205552e-22,diferente da normal
 imc,0.9938864621036099,2.6046833962818224e-05,diferente da normal,0.026099881197044872,0.0327233413052913,diferente da normal
 filhos,0.823180467134989,5.0664363656551956e-36,diferente da normal,0.2471317838278972,5.7018851055039196e-232,diferente da normal
