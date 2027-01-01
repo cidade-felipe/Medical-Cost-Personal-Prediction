@@ -1,4 +1,4 @@
-idade,genero,imc,filhos,fumante,regiao,cobrancas
+idade,genero,imc,filhos,fumante,regiao,custo_seguro
 19,feminino,27.9,0,sim,sudoeste,16884.924
 18,masculino,33.77,1,nao,sudeste,1725.5523
 28,masculino,33.0,3,nao,sudeste,4449.462
