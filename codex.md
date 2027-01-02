@@ -46,12 +46,15 @@ Não há suíte de testes automatizados identificada. A validação disponível 
 execução dos notebooks e a inspeção dos arquivos gerados. Os notebooks devem
 ser executados em ordem começando por `preprocessed.ipynb`.
 
-Na função `make_regression_comparative_report_md`, a validação cruzada usa um
-pré-processador que separa colunas numéricas e categóricas. Colunas numéricas
-recebem imputação pela média e, quando solicitado, escalonamento. Colunas
-categóricas recebem imputação pela moda e codificação one-hot, com tratamento
-para categorias desconhecidas. Essa etapa é necessária porque as features do
-projeto incluem textos como `genero`, `fumante` e `regiao`.
+Na função `make_regression_comparative_report_md`, a validação cruzada reutiliza
+pipelines que já possuem pré-processamento e mantém o DataFrame original para
+modelos com suporte nativo a variáveis categóricas, como CatBoost, LightGBM e
+XGBoost. Para estimadores simples, a função cria um pré-processador que imputa
+colunas numéricas pela média, imputa categóricas pela moda e aplica one-hot
+encoding. Essa distinção evita duplicar o `ColumnTransformer` dos modelos do
+notebook e preserva as colunas `genero`, `fumante` e `regiao`. Se as features
+forem passadas como array, a função tenta reconstruir um DataFrame usando os
+nomes e os grupos de colunas do `ColumnTransformer` existente.
 
 ## Histórico
 
@@ -68,3 +71,7 @@ projeto incluem textos como `genero`, `fumante` e `regiao`.
   folds, sem o erro de conversão de `feminino` para número.
 - Confirmado que `preprocessed.ipynb` exporta somente `features.pkl` e
   `target.pkl`, sem arquivos pickle individuais por coluna.
+- Ajustado o ranking para reutilizar pipelines e suporte categórico nativo,
+  sem aplicar um pré-processador externo duas vezes.
+- Adicionado suporte ao caso em que `features_cv` chega como array, validado
+  com as features do projeto convertidas por `to_numpy()`.
