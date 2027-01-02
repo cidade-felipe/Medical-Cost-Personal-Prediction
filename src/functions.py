@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -336,6 +338,64 @@ def _inferir_colunas_features(resultados, dados):
    return None
 
 
+def _selecionar_indices(dados, indices):
+   if hasattr(dados, "iloc"):
+      return dados.iloc[indices]
+   return np.asarray(dados)[indices]
+
+
+def _cross_validate_regressao_resiliente(
+   estimador,
+   features,
+   target,
+   cv,
+   scoring,
+):
+   """Executa CV com fallback para estimadores incompatíveis com clone()."""
+   try:
+      return cross_validate(
+         estimador,
+         features,
+         target,
+         scoring=scoring,
+         cv=cv,
+         n_jobs=1,
+         error_score="raise",
+      )
+   except RuntimeError as erro:
+      if "Cannot clone object" not in str(erro):
+         raise
+
+   metricas = {f"test_{nome}": [] for nome in scoring}
+   for indices_treino, indices_validacao in cv.split(features, target):
+      estimador_fold = deepcopy(estimador)
+      features_treino = _selecionar_indices(features, indices_treino)
+      features_validacao = _selecionar_indices(features, indices_validacao)
+      target_treino = _selecionar_indices(target, indices_treino)
+      target_validacao = _selecionar_indices(target, indices_validacao)
+
+      estimador_fold.fit(features_treino, target_treino)
+      previsoes = np.asarray(
+         estimador_fold.predict(features_validacao)
+      ).reshape(-1)
+      target_validacao = np.asarray(target_validacao).reshape(-1)
+
+      metricas["test_mae"].append(
+         -mean_absolute_error(target_validacao, previsoes)
+      )
+      metricas["test_rmse"].append(
+         -np.sqrt(mean_squared_error(target_validacao, previsoes))
+      )
+      metricas["test_r2"].append(
+         r2_score(target_validacao, previsoes)
+      )
+
+   return {
+      nome: np.asarray(valores)
+      for nome, valores in metricas.items()
+   }
+
+
 def make_regression_comparative_report_md(
    y_real,
    resultados,
@@ -404,7 +464,12 @@ def make_regression_comparative_report_md(
             f"mas y_real tem {len(y_real)}."
          )
 
-      estimador_cv = clone(estimador)
+      try:
+         estimador_cv = clone(estimador)
+      except RuntimeError as erro:
+         if "Cannot clone object" not in str(erro):
+            raise
+         estimador_cv = deepcopy(estimador)
       modulo_estimador = type(estimador).__module__.lower()
       aceita_categoricas = any(
          biblioteca in modulo_estimador
@@ -459,14 +524,12 @@ def make_regression_comparative_report_md(
             transformer=StandardScaler(),
          )
 
-      scores_cv = cross_validate(
+      scores_cv = _cross_validate_regressao_resiliente(
          pipeline,
          features_cv,
          target_cv,
          scoring=metricas_cv,
          cv=cv,
-         n_jobs=1,
-         error_score="raise",
       )
 
       metricas_media_dp = {}
