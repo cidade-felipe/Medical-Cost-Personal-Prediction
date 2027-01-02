@@ -60,6 +60,10 @@ Como `CatBoostRegressor` pode rejeitar o `clone()` do scikit-learn por alterar
 internamente `cat_features`, a validação cruzada possui um fallback que cria
 uma cópia independente do estimador para cada fold.
 
+Durante o ranking, colunas textuais são convertidas para `category` somente
+para as validações de XGBoost e LightGBM. Isso mantém `features_cv` original
+para os demais modelos e atende ao requisito de dtype desses dois estimadores.
+
 O notebook `notebooks/regression.ipynb` mantém resultados de validação cruzada
 separados por modelo, evita alterar `x_train` e `x_test` ao preparar o
 LightGBM e salva o artefato `data/pickle/predictions/modelo_vencedor.pkl` com
@@ -87,6 +91,8 @@ pré-processamento categórico.
   com as features do projeto convertidas por `to_numpy()`.
 - Adicionado fallback de validação cruzada para CatBoost, validado com três
   folds e features categóricas do projeto.
+- Corrigida a validação de XGBoost e LightGBM para converter categóricas
+  textuais durante os folds, validada com ambos os estimadores.
 - Padronizado o notebook de regressão, preenchida a validação cruzada do modelo
   polinomial e corrigido o salvamento do modelo vencedor com metadados de
   categorias.

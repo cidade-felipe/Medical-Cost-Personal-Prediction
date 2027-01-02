@@ -396,6 +396,27 @@ def _cross_validate_regressao_resiliente(
    }
 
 
+def _preparar_features_categoricas(features, modulo_estimador):
+   """Converte strings para category nos estimadores nativos que exigem isso."""
+   if not any(
+      biblioteca in modulo_estimador
+      for biblioteca in ("lightgbm", "xgboost")
+   ):
+      return features
+
+   features_preparadas = features.copy()
+   colunas_texto = features_preparadas.select_dtypes(
+      include=["object", "string"]
+   ).columns
+   for coluna in colunas_texto:
+      categorias = sorted(features_preparadas[coluna].dropna().unique())
+      tipo_categoria = pd.CategoricalDtype(categories=categorias)
+      features_preparadas[coluna] = features_preparadas[coluna].astype(
+         tipo_categoria
+      )
+   return features_preparadas
+
+
 def make_regression_comparative_report_md(
    y_real,
    resultados,
@@ -475,6 +496,10 @@ def make_regression_comparative_report_md(
          biblioteca in modulo_estimador
          for biblioteca in ("catboost", "lightgbm", "xgboost")
       )
+      features_cv_modelo = _preparar_features_categoricas(
+         features_cv,
+         modulo_estimador,
+      )
 
       if isinstance(estimador, Pipeline) or aceita_categoricas:
          # Esses estimadores já recebem o DataFrame original e possuem seu
@@ -526,7 +551,7 @@ def make_regression_comparative_report_md(
 
       scores_cv = _cross_validate_regressao_resiliente(
          pipeline,
-         features_cv,
+         features_cv_modelo,
          target_cv,
          scoring=metricas_cv,
          cv=cv,
