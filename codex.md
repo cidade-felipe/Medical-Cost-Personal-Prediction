@@ -56,6 +56,10 @@ notebook e preserva as colunas `genero`, `fumante` e `regiao`. Se as features
 forem passadas como array, a função tenta reconstruir um DataFrame usando os
 nomes e os grupos de colunas do `ColumnTransformer` existente.
 
+Como `CatBoostRegressor` pode rejeitar o `clone()` do scikit-learn por alterar
+internamente `cat_features`, a validação cruzada possui um fallback que cria
+uma cópia independente do estimador para cada fold.
+
 ## Histórico
 
 ### 2027-01-01
@@ -75,3 +79,5 @@ nomes e os grupos de colunas do `ColumnTransformer` existente.
   sem aplicar um pré-processador externo duas vezes.
 - Adicionado suporte ao caso em que `features_cv` chega como array, validado
   com as features do projeto convertidas por `to_numpy()`.
+- Adicionado fallback de validação cruzada para CatBoost, validado com três
+  folds e features categóricas do projeto.
