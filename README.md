@@ -1,14 +1,10 @@
 # Medical Cost Personal Prediction
 
-Projeto de estudo de ciência de dados para preparar, explorar e modelar custos
-de seguro médico individual.
+Projeto de estudo de ciência de dados para preparar, explorar e modelar custos de seguro médico individual.
 
 ## Visão geral
 
-O projeto parte do dataset de seguros médicos e organiza um fluxo de
-pré-processamento, análise exploratória e regressão. O notebook de preparação
-traduz as colunas para português, gera um CSV processado e serializa as
-features e o target em arquivos pickle para uso posterior.
+O projeto parte do dataset de seguros médicos e organiza um fluxo de pré-processamento, análise exploratória e regressão. O notebook de preparação traduz as colunas para português, gera um CSV processado e serializa as features e o target em arquivos pickle para uso posterior.
 
 ## Componentes
 
@@ -26,19 +22,13 @@ features e o target em arquivos pickle para uso posterior.
 
 ## Dados
 
-O conjunto processado contém as colunas `idade`, `genero`, `imc`, `filhos`,
-`fumante`, `regiao` e `custo_seguro`. A coluna `custo_seguro` é o target das
-análises de regressão.
+O conjunto processado contém as colunas `idade`, `genero`, `imc`, `filhos`, `fumante`, `regiao` e `custo_seguro`. A coluna `custo_seguro` é o target das análises de regressão.
 
 O dataset original está disponível no [Kaggle](https://www.kaggle.com/datasets/mirichoi0218/insurance/data).
 
 ## Modelo vencedor
 
-O LightGBM foi selecionado por apresentar o menor RMSE médio na validação
-cruzada, além do maior R² médio entre os modelos avaliados. A justificativa
-completa, incluindo a comparação com XGBoost, Random Forest, CatBoost, árvore
-de decisão e regressão polinomial, está em
-[docs/md/justificativa_modelo_vencedor.md](docs/md/justificativa_modelo_vencedor.md).
+O LightGBM foi selecionado por apresentar o menor RMSE médio na validação cruzada, além do maior R² médio entre os modelos avaliados. A justificativa completa, incluindo a comparação com XGBoost, Random Forest, CatBoost, árvore de decisão e regressão polinomial, está em [docs/md/justificativa_modelo_vencedor.md](docs/md/justificativa_modelo_vencedor.md).
 
 ## Requisitos
 
