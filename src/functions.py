@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 import plotly.express as px
 from IPython.display import Markdown, display
 from sklearn.compose import (
@@ -6,6 +7,7 @@ from sklearn.compose import (
    TransformedTargetRegressor,
    make_column_selector,
 )
+from sklearn.base import clone
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import (
    accuracy_score,
@@ -269,6 +271,71 @@ def make_comparative_report_md(
    return display(Markdown(report))
 
 
+def _inferir_colunas_features(resultados, dados):
+   """Reconstrói nomes de colunas quando as features chegam como array."""
+   dados = pd.DataFrame(dados)
+   for resultado in resultados.values():
+      estimador = resultado.get("estimador")
+      if not isinstance(estimador, Pipeline):
+         continue
+
+      for _, etapa in estimador.steps:
+         if not isinstance(etapa, ColumnTransformer):
+            continue
+
+         colunas_numericas = []
+         colunas_categoricas = []
+         for _, transformador, colunas_etapa in etapa.transformers:
+            if isinstance(colunas_etapa, (list, tuple)):
+               nomes = [
+                  coluna
+                  for coluna in colunas_etapa
+                  if isinstance(coluna, str)
+               ]
+               possui_onehot = isinstance(transformador, OneHotEncoder)
+               if isinstance(transformador, Pipeline):
+                  possui_onehot = any(
+                     isinstance(etapa_pipeline, OneHotEncoder)
+                     for _, etapa_pipeline in transformador.steps
+                  )
+               destino = (
+                  colunas_categoricas
+                  if possui_onehot
+                  else colunas_numericas
+               )
+               destino.extend(nomes)
+
+         nomes_disponiveis = (
+            colunas_numericas + colunas_categoricas
+         )
+         if len(nomes_disponiveis) != dados.shape[1]:
+            continue
+
+         posicoes_numericas = []
+         for posicao in dados.columns:
+            valores = dados[posicao]
+            convertidos = pd.to_numeric(valores, errors="coerce")
+            validos = valores.notna()
+            posicoes_numericas.append(
+               convertidos[validos].notna().all()
+            )
+
+         nomes = []
+         restantes_numericas = iter(colunas_numericas)
+         restantes_categoricas = iter(colunas_categoricas)
+         for eh_numerica in posicoes_numericas:
+            nomes.append(
+               next(
+                  restantes_numericas
+                  if eh_numerica
+                  else restantes_categoricas
+               )
+            )
+         return nomes
+
+   return None
+
+
 def make_regression_comparative_report_md(
    y_real,
    resultados,
@@ -308,6 +375,12 @@ def make_regression_comparative_report_md(
    if n_splits > len(target_cv):
       raise ValueError("n_splits não pode exceder a quantidade de amostras de treino.")
 
+   if not isinstance(features_cv, pd.DataFrame):
+      features_cv = pd.DataFrame(
+         features_cv,
+         columns=_inferir_colunas_features(resultados, features_cv),
+      )
+
    y_real = np.asarray(y_real).reshape(-1)
    cv = KFold(n_splits=n_splits, shuffle=True, random_state=random_state)
    metricas_cv = {
@@ -331,42 +404,54 @@ def make_regression_comparative_report_md(
             f"mas y_real tem {len(y_real)}."
          )
 
-      etapas_numericas = [
-         ("imputador", SimpleImputer(strategy="mean")),
-      ]
-      if resultado.get("escalonar", False):
-         etapas_numericas.append(("scaler", StandardScaler()))
-
-      pre_processador = ColumnTransformer(
-         transformers=[
-            (
-               "numericas",
-               Pipeline(etapas_numericas),
-               make_column_selector(dtype_include=np.number),
-            ),
-            (
-               "categoricas",
-               Pipeline([
-                  (
-                     "imputador",
-                     SimpleImputer(strategy="most_frequent"),
-                  ),
-                  (
-                     "onehot",
-                     OneHotEncoder(
-                        handle_unknown="ignore",
-                        sparse_output=False,
-                     ),
-                  ),
-               ]),
-               make_column_selector(dtype_exclude=np.number),
-            ),
-         ],
+      estimador_cv = clone(estimador)
+      modulo_estimador = type(estimador).__module__.lower()
+      aceita_categoricas = any(
+         biblioteca in modulo_estimador
+         for biblioteca in ("catboost", "lightgbm", "xgboost")
       )
-      pipeline = Pipeline([
-         ("pre_processador", pre_processador),
-         ("modelo", estimador),
-      ])
+
+      if isinstance(estimador, Pipeline) or aceita_categoricas:
+         # Esses estimadores já recebem o DataFrame original e possuem seu
+         # próprio tratamento de colunas ou suporte nativo a categóricas.
+         pipeline = estimador_cv
+      else:
+         etapas_numericas = [
+            ("imputador", SimpleImputer(strategy="mean")),
+         ]
+         if resultado.get("escalonar", False):
+            etapas_numericas.append(("scaler", StandardScaler()))
+
+         pre_processador = ColumnTransformer(
+            transformers=[
+               (
+                  "numericas",
+                  Pipeline(etapas_numericas),
+                  make_column_selector(dtype_include=np.number),
+               ),
+               (
+                  "categoricas",
+                  Pipeline([
+                     (
+                        "imputador",
+                        SimpleImputer(strategy="most_frequent"),
+                     ),
+                     (
+                        "onehot",
+                        OneHotEncoder(
+                           handle_unknown="ignore",
+                           sparse_output=False,
+                        ),
+                     ),
+                  ]),
+                  make_column_selector(dtype_exclude=np.number),
+               ),
+            ],
+         )
+         pipeline = Pipeline([
+            ("pre_processador", pre_processador),
+            ("modelo", estimador_cv),
+         ])
 
       if resultado.get("escalonar_target", False):
          pipeline = TransformedTargetRegressor(
