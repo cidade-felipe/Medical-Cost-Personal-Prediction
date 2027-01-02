@@ -17,10 +17,12 @@ regressão para estimar `custo_seguro`.
 - `notebooks/preprocessed.ipynb`: preparação dos dados e geração dos arquivos
   processados e pickle.
 - `notebooks/eda.ipynb`: análise exploratória.
-- `notebooks/regressao.ipynb`: experimentos e visualizações de regressão.
+- `notebooks/regression.ipynb`: experimentos e visualizações de regressão.
 - `src/functions.py`: funções auxiliares para visualizações e relatórios de
   avaliação de modelos.
 - `charts/` e `figures/`: gráficos gerados pelos notebooks.
+- `docs/md/justificativa_modelo_vencedor.md`: justificativa documentada para a
+  seleção do LightGBM.
 - `requirements.txt`: dependências Python fixadas por versão.
 
 ## Fluxo de dados
@@ -70,6 +72,11 @@ LightGBM e salva o artefato `data/pickle/predictions/modelo_vencedor.pkl` com
 o modelo LightGBM e as categorias necessárias para reconstruir o
 pré-processamento categórico.
 
+O dataset original utilizado pelo projeto está disponível no
+[Kaggle](https://www.kaggle.com/datasets/mirichoi0218/insurance/data). A
+justificativa completa da escolha do modelo vencedor está em
+`docs/md/justificativa_modelo_vencedor.md`.
+
 ## Histórico
 
 ### 2027-01-01
@@ -96,3 +103,5 @@ pré-processamento categórico.
 - Padronizado o notebook de regressão, preenchida a validação cruzada do modelo
   polinomial e corrigido o salvamento do modelo vencedor com metadados de
   categorias.
+- Documentada a escolha do LightGBM como modelo vencedor e adicionada a fonte
+  original do dataset no README.
