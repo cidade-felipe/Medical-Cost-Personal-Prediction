@@ -1,7 +1,11 @@
 import numpy as np
 import plotly.express as px
 from IPython.display import Markdown, display
-from sklearn.compose import TransformedTargetRegressor
+from sklearn.compose import (
+   ColumnTransformer,
+   TransformedTargetRegressor,
+   make_column_selector,
+)
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import (
    accuracy_score,
@@ -18,7 +22,11 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import KFold, StratifiedKFold, cross_validate
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import RobustScaler, StandardScaler
+from sklearn.preprocessing import (
+   OneHotEncoder,
+   RobustScaler,
+   StandardScaler,
+)
 
 
 def make_confunsion_matrix(model : str, y_test, y_pred, height=600, width=1200, color_right='green', color_wrong='red'):
@@ -323,11 +331,42 @@ def make_regression_comparative_report_md(
             f"mas y_real tem {len(y_real)}."
          )
 
-      etapas = [("imputador", SimpleImputer(strategy="mean"))]
+      etapas_numericas = [
+         ("imputador", SimpleImputer(strategy="mean")),
+      ]
       if resultado.get("escalonar", False):
-         etapas.append(("scaler", StandardScaler()))
-      etapas.append(("modelo", estimador))
-      pipeline = Pipeline(etapas)
+         etapas_numericas.append(("scaler", StandardScaler()))
+
+      pre_processador = ColumnTransformer(
+         transformers=[
+            (
+               "numericas",
+               Pipeline(etapas_numericas),
+               make_column_selector(dtype_include=np.number),
+            ),
+            (
+               "categoricas",
+               Pipeline([
+                  (
+                     "imputador",
+                     SimpleImputer(strategy="most_frequent"),
+                  ),
+                  (
+                     "onehot",
+                     OneHotEncoder(
+                        handle_unknown="ignore",
+                        sparse_output=False,
+                     ),
+                  ),
+               ]),
+               make_column_selector(dtype_exclude=np.number),
+            ),
+         ],
+      )
+      pipeline = Pipeline([
+         ("pre_processador", pre_processador),
+         ("modelo", estimador),
+      ])
 
       if resultado.get("escalonar_target", False):
          pipeline = TransformedTargetRegressor(
