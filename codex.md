@@ -18,12 +18,13 @@ regressão para estimar `custo_seguro`.
   processados e pickle.
 - `notebooks/eda.ipynb`: análise exploratória.
 - `notebooks/regression.ipynb`: experimentos e visualizações de regressão.
-- `src/functions.py`: funções auxiliares para visualizações e relatórios de
-  avaliação de modelos.
+- `src/functions.py`: funções auxiliares para visualizações e o ranking de
+  avaliação dos modelos de regressão.
 - `charts/` e `figures/`: gráficos gerados pelos notebooks.
 - `docs/md/justificativa_modelo_vencedor.md`: justificativa documentada para a
   seleção do LightGBM.
-- `requirements.txt`: dependências Python fixadas por versão.
+- `requirements.txt`: dependências Python usadas pelo projeto, fixadas por
+  versão.
 
 ## Fluxo de dados
 
@@ -77,6 +78,11 @@ O dataset original utilizado pelo projeto está disponível no
 justificativa completa da escolha do modelo vencedor está em
 `docs/md/justificativa_modelo_vencedor.md`.
 
+O módulo `src/functions.py` mantém apenas o ranking de regressão e seus
+helpers internos utilizados pelo notebook atual. As funções antigas de
+classificação e matriz de confusão foram removidas por não terem referências
+no projeto.
+
 ## Histórico
 
 ### 2027-01-01
@@ -105,3 +111,5 @@ justificativa completa da escolha do modelo vencedor está em
   categorias.
 - Documentada a escolha do LightGBM como modelo vencedor e adicionada a fonte
   original do dataset no README.
+- Reduzido o `requirements.txt` às dependências efetivamente usadas e removidas
+  funções sem referências em `src/functions.py`.
