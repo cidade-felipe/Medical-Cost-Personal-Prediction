@@ -11,8 +11,8 @@ regressão para estimar `custo_seguro`.
 - `data/raw/insurance.csv`: conjunto de dados bruto.
 - `data/processed/insurance_processed.csv`: dados tratados e traduzidos para
   português.
-- `data/pickle/features/`: variáveis independentes serializadas e o conjunto
-  completo de features.
+- `data/pickle/features/features.pkl`: conjunto completo de features
+  serializado.
 - `data/pickle/target/target.pkl`: variável alvo serializada.
 - `notebooks/preprocessed.ipynb`: preparação dos dados e geração dos arquivos
   processados e pickle.
@@ -28,8 +28,8 @@ regressão para estimar `custo_seguro`.
 1. O notebook `preprocessed.ipynb` lê ou obtém o dataset bruto.
 2. As colunas são traduzidas para português e o resultado é salvo em
    `data/processed/insurance_processed.csv`.
-3. As features individuais, o conjunto de features e o target são salvos em
-   `data/pickle/` com `pickle`.
+3. O conjunto completo de features e o target são salvos em `data/pickle/`
+   com `pickle`.
 4. Os notebooks de EDA e regressão usam os dados preparados para análise e
    modelagem.
 
@@ -46,14 +46,12 @@ Não há suíte de testes automatizados identificada. A validação disponível 
 execução dos notebooks e a inspeção dos arquivos gerados. Os notebooks devem
 ser executados em ordem começando por `preprocessed.ipynb`.
 
-## Limitação conhecida
-
-Na célula que salva as features individuais de `preprocessed.ipynb`, a chave
-está escrita como `'filhos:'`, embora a coluna seja `filhos`. O código usa essa
-chave para montar `f'{c}.pkl'`. No Windows, o `:` é interpretado como parte de
-um fluxo alternativo do arquivo, por isso a execução atual deixa um arquivo
-`data/pickle/features/filhos` vazio e não atualiza o esperado `filhos.pkl`.
-O nome correto da chave é `'filhos'`.
+Na função `make_regression_comparative_report_md`, a validação cruzada usa um
+pré-processador que separa colunas numéricas e categóricas. Colunas numéricas
+recebem imputação pela média e, quando solicitado, escalonamento. Colunas
+categóricas recebem imputação pela moda e codificação one-hot, com tratamento
+para categorias desconhecidas. Essa etapa é necessária porque as features do
+projeto incluem textos como `genero`, `fumante` e `regiao`.
 
 ## Histórico
 
@@ -61,3 +59,12 @@ O nome correto da chave é `'filhos'`.
 
 - Documentado o fluxo de preparação, análise e regressão.
 - Registrada a causa do problema de persistência da feature `filhos`.
+
+### 2027-01-02
+
+- Corrigido o pré-processamento usado pelo ranking de modelos de regressão
+  para aceitar features numéricas e categóricas na validação cruzada.
+- Validada a função com o CSV processado e `LinearRegression`, usando três
+  folds, sem o erro de conversão de `feminino` para número.
+- Confirmado que `preprocessed.ipynb` exporta somente `features.pkl` e
+  `target.pkl`, sem arquivos pickle individuais por coluna.

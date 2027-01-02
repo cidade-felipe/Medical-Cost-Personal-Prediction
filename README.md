@@ -19,7 +19,8 @@ features e o target em arquivos pickle para uso posterior.
   avaliação.
 - `data/raw/insurance.csv`: dataset bruto versionado no projeto.
 - `data/processed/insurance_processed.csv`: dataset após o pré-processamento.
-- `data/pickle/`: features e target serializados com `pickle`.
+- `data/pickle/features/features.pkl`: conjunto de features serializado.
+- `data/pickle/target/target.pkl`: target serializado.
 - `charts/` e `figures/`: gráficos produzidos durante as análises.
 - `requirements.txt`: dependências Python do projeto.
 
@@ -73,15 +74,6 @@ Medical-Cost-Personal-Prediction/
 ├── codex.md
 └── requirements.txt
 ```
-
-## Limitação conhecida
-
-Há um erro de digitação na célula que salva as features individuais de
-`notebooks/preprocessed.ipynb`: a chave está como `filhos:` em vez de `filhos`.
-Como o nome da chave é usado para formar o caminho do arquivo, no Windows a
-execução deixa `data/pickle/features/filhos` vazio e não salva corretamente a
-feature como `filhos.pkl`. A chave deve ser corrigida para `filhos` antes de
-regenerar os pickles.
 
 ## Licença
 
